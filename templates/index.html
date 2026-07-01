@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tomato Leaf Disease Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="container">
+    <h1>Tomato Leaf Disease Predictor</h1>
+    <p class="sub">Upload a tomato leaf image to get predictions and Grad-CAM visualization.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" accept="image/*" required>
+        <button type="submit"><i class="fas fa-upload"></i> Predict</button>
+    </form>
+
+    {% if uploaded_file %}
+    <div class="columns">
+        <div class="left-column">
+            <div class="result-section">
+                <h2>Uploaded Image</h2>
+                <img src="{{ uploaded_file }}" alt="Uploaded Image" class="uploaded-img">
+            </div>
+
+            {% if gradcam_file %}
+            <div class="result-section">
+                <h2>Grad-CAM Overlay</h2>
+                <img src="{{ gradcam_file }}" alt="Grad-CAM" class="uploaded-img">
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="right-column">
+            {% if result %}
+            <div class="result-section">
+                <h2>Prediction</h2>
+                <div class="icon-box">
+                    <i class="fas fa-leaf"></i>
+                    <div>
+                        <strong>Class:</strong> {{ result.split('(')[0] }}<br>
+                        <strong>Confidence:</strong> {{ result.split('(')[1].replace(')','') }}
+                    </div>
+                </div>
+
+                <h3>Top 3 Probabilities</h3>
+                <canvas id="probChart" width="300" height="250"></canvas>
+
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+                {% if accuracy_plot and loss_plot %}
+            <div class="result-section">
+                <h2>Training Performance</h2>
+                <div class="plots">
+                    <div class="plot">
+                        <h3>Accuracy</h3>
+                        <img src="{{ accuracy_plot }}" alt="Accuracy Plot">
+                    </div>
+                    <div class="plot">
+                        <h3>Loss</h3>
+                        <img src="{{ loss_plot }}" alt="Loss Plot">
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+    {% endif %}
+</div>
+
+<script>
+{% if top3 %}
+const labels = {{ top3|map(attribute=0)|list|tojson }};
+const probs = {{ top3|map(attribute=1)|list|tojson }};
+
+const ctx = document.getElementById('probChart').getContext('2d');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Probability (%)',
+            data: probs,
+            backgroundColor: ['#e63946','#f1faee','#457b9d'],
+            borderColor: ['#a8dadc','#1d3557','#f4a261'],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        indexAxis: 'x',
+        scales: {
+            y: {
+                min: 0,
+                max: 100
+            }
+        },
+        plugins: {
+            legend: { display: false },
+            tooltip: { enabled: true }
+        }
+    }
+});
+{% endif %}
+
+</script>
+</body>
+</html>
