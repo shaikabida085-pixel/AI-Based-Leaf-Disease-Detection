@@ -85,30 +85,30 @@ This project provides an intelligent web-based solution for detecting tomato lea
 # 📂 Project Structure
 
 ```
-AI-Based-Leaf-Disease-Detection/
-│
-├── app.py
-├── train.py
-├── requirements.txt
-├── README.md
-├── training_history.json
-├── model_architecture.json
-├── model_architecture.png
-│
+AI-Based-Leaf-Disease-Detection
+
+│── app.py
+│── train.py
+│── README.md
+│── requirements.txt
+│── .gitignore
+
 ├── dataset/
-│
+
+├── model/
+│      tomato_mobilenetv2.keras
+
 ├── static/
-│   ├── css/
-│   ├── js/
-│   ├── uploads/
-│   └── screenshots/
-│
+│      css/
+│      js/
+│      screenshots/
+
 ├── templates/
-│   ├── index.html
-│   └── result.html
-│
-└── model/
-    └── tomato_mobilenetv2.keras
+│      index.html
+│      result.html
+
+├── docs/
+│      Project_Report.pdf
 ```
 
 ---
