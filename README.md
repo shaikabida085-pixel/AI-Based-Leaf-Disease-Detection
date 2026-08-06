@@ -199,10 +199,7 @@ http://127.0.0.1:5000/
 
 <img width="967" height="658" alt="Screenshot 2026-08-06 133125" src="https://github.com/user-attachments/assets/b7e3664b-2fb7-40e6-955f-db93e01fbe31" />
 
-```
 <img width="1198" height="622" alt="Screenshot 2026-08-06 133155" src="https://github.com/user-attachments/assets/e177f7a5-bbf2-4504-86e3-ceb0c3107913" />
-
-```
 
 ---
 
