@@ -1,4 +1,4 @@
-# 🌿 AI-Based Leaf Disease Detection using MobileNetV2 and Flask
+# 🌿 AI-Based Tomato Leaf Disease Detection using MobileNetV2 and Flask
 
 An AI-powered web application that detects and classifies tomato leaf diseases using Deep Learning and Computer Vision. The application allows users to upload a tomato leaf image and instantly receive a disease prediction with confidence. The project is developed using **MobileNetV2 Transfer Learning**, **TensorFlow/Keras**, **Flask**, and **OpenCV** to provide accurate and efficient disease detection.
 
